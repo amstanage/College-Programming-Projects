@@ -1,0 +1,5 @@
+README
+1 Slip Day Used
+
+In my implementation I  used multiple if statements to catch any erroneous actions. These include inputs that exceed or dont meet the
+bounds for the arguments.

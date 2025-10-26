@@ -1,0 +1,21 @@
+package guiPractice;
+
+import java.util.Scanner;
+import javax.swing.*;
+
+public class gui{
+	
+	public gui() {
+		JFrame frame = new JFrame("My First GUI");
+
+	}
+	
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		Scanner input = new Scanner(System.in);
+		
+	}
+
+}

@@ -1,0 +1,46 @@
+// -----------------------------------------------------------
+// NAME : Alex Stanage                         User ID: amstanag
+// DUE DATE : 4/21/2017
+// PROGRAM ASSIGNMENT #6
+// FILE NAME : README
+// PROGRAM PURPOSE :
+//    answering given questions
+// -----------------------------------------------------------
+
+1.] This program starts in main and reads in the command line input. If no
+input follows the program name then the default number of primes will be
+set to 15. After reading in or setting default, the information is passed
+to the master thread. Main then waits for master to finish and once main
+is notified of master ending it exits. Master starts the P2 thread and
+passes in numbers between 3 and n, waits for p2 to end then exits. P2
+creates the other prime threads and sends the information using channels
+waits for them to finish and then exits.
+
+2.] This program uses channels to keep mutual exclusion as well keeping
+the print order correct between the different prime sets. Because of send and
+receive functions of channel I dont need to use semaphores or other locks.
+
+3.] In my program I use i as an iterator as well as buf to hold my output.
+I use these because i is standard and easy to remember and buf is my
+char buffer to hold output. I also use threadID to keep track of which thread
+is doing what and what to print out. Primes is my global array of prime
+integers that I use to store all the numbers to be passed in.
+
+4.] Asynchronous channels would be able to be used if there wasn't a buffer
+or if there was a buffer of 0. They are nearly the same as synchronous channels
+just without buffers.
+
+5.] If the last thread receives a number larger than it, it must be a prime
+because, by the time the larger number gets there all the smaller numbers
+have already been checked and using the smaller numbers to multiply to get
+the larger would have been checked, making the larger prime.
+
+6.] The filling of the prime array is done by each thread, they use the threadID
+to fill that spot in the array. Each thread also has to wait for the previous
+threads to end before it can get into that section, so the smaller numbers
+will be added to the array before the larger one.
+
+7.] Master will exit gracefully because it waits for P2 before it exits and
+prints the final statements. P2 will always wait for P3 and P3 will wait for
+P4 and so on. So every thread will always wait to exit until the one before
+it is done.

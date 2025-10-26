@@ -1,0 +1,4 @@
+apple banana cat
+dog cat
+bear envelope
+cat banana apple

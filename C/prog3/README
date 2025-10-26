@@ -1,0 +1,24 @@
+// -----------------------------------------------------------
+// NAME : Alex Stanage                         User ID: amstanag
+// DUE DATE : 03/17/2017
+// PROGRAM ASSIGNMENT #3
+// FILE NAME : README
+// PROGRAM PURPOSE :
+//    answer questions given by CK
+// -----------------------------------------------------------
+
+1.] There are no race conditions in my even odd sort program, my program waits
+for all the threads of a single run to complete before moving on. Because of this
+the program will compute even or odd one at a time rather than both together.
+
+2.] The algorithm takes the size of the array and in total runs that size + 1
+iterations, this means that each sort has n/2 threads that will run. At
+n/2 + 1 iterations completely sorts the array, meaning that the algorithm works
+correctly.
+
+3.]I don't believe that doing these both in main would be concurrent. One thread
+would be created and then it would wait and then the next one after the other.
+
+4.]Just creating n/2 threads right away would take a lot of space and the array
+would not get sorted unless it was a very small array. Because you would only have
+one iteration.

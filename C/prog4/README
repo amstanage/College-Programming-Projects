@@ -1,0 +1,26 @@
+// -----------------------------------------------------------
+// NAME : Alex Stanage                         User ID: amstanag
+// DUE DATE : 03/31/2017
+// PROGRAM ASSIGNMENT #4
+// FILE NAME : README
+// PROGRAM PURPOSE :
+//    README for program 4
+// -----------------------------------------------------------
+
+1.]
+To make sure that no student can enter while the landlord is checking I created
+a mutex for when the landlord is checking. It locks right before he checks,
+allows him to check the apartment while locking the students out. When he is
+done the mutex unlocks allowing students to enter the apartment and continue
+to party.
+
+2.]
+To make sure that the landlord waits before all students are out there is a
+mutex that locks to ensure that the landlord doesnt leave and then it unlocks
+when all the students are out allowing him to leave.
+
+3.]
+To make sure the message would print after everything else I had it outside of
+mutex and at the end of my landlord thread, there is also a delay before
+and after this print statement to ensure there is enough time for the other
+threads to finish running before this is printed.
